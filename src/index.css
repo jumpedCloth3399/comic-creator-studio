@@ -2,95 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+
+/* ComicCraft Design System - Bold Comic Book Aesthetic */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Comic Paper Background */
+    --background: 45 30% 96%;
+    --foreground: 0 0% 10%;
 
+    /* Panel/Card - Pure white for comic panels */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - Electric Blue (Hero Color) */
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Vibrant Red (Action Color) */
+    --secondary: 0 85% 55%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Accent - Sunny Yellow (Highlight Color) */
+    --accent: 45 100% 55%;
+    --accent-foreground: 0 0% 10%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Muted - Soft gray for less emphasis */
+    --muted: 45 20% 90%;
+    --muted-foreground: 0 0% 40%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Comic specific colors */
+    --comic-border: 0 0% 10%;
+    --comic-green: 140 70% 45%;
+    --comic-purple: 280 70% 55%;
+    --comic-orange: 25 95% 55%;
+    --comic-pink: 330 80% 60%;
+    
+    /* Halftone pattern color */
+    --halftone: 0 0% 0%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --border: 0 0% 20%;
+    --input: 45 20% 90%;
+    --ring: 210 100% 50%;
 
-    --sidebar-background: 0 0% 98%;
+    --radius: 0.25rem;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Sidebar for asset palette */
+    --sidebar-background: 45 25% 92%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 100% 55%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 210 100% 50%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 220 20% 12%;
+    --foreground: 45 30% 96%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 20% 18%;
+    --card-foreground: 45 30% 96%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 20% 18%;
+    --popover-foreground: 45 30% 96%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 210 100% 55%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 85% 60%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 45 100% 55%;
+    --accent-foreground: 0 0% 10%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --muted: 220 15% 25%;
+    --muted-foreground: 45 20% 70%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --comic-border: 45 30% 90%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 20% 80%;
+    --input: 220 15% 25%;
+    --ring: 210 100% 55%;
+
+    --sidebar-background: 220 20% 15%;
+    --sidebar-foreground: 45 30% 96%;
+    --sidebar-primary: 210 100% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 45 100% 55%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 45 20% 80%;
+    --sidebar-ring: 210 100% 55%;
   }
 }
 
@@ -100,6 +113,304 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-comic;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bangers tracking-wide;
+  }
+}
+
+@layer components {
+  /* Comic Panel Styling */
+  .comic-panel {
+    @apply relative bg-card border-4 border-comic-border rounded-sm overflow-hidden;
+    box-shadow: 
+      4px 4px 0px hsl(var(--comic-border)),
+      inset 0 0 30px rgba(0, 0, 0, 0.03);
+  }
+
+  .comic-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, hsl(var(--halftone) / 0.03) 1px, transparent 1px);
+    background-size: 4px 4px;
+    pointer-events: none;
+  }
+
+  /* Speech Bubble Base */
+  .speech-bubble {
+    @apply relative bg-white border-3 border-comic-border rounded-2xl p-3 font-comic;
+    filter: drop-shadow(2px 2px 0px hsl(var(--comic-border)));
+  }
+
+  .speech-bubble-tail {
+    @apply absolute w-0 h-0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 15px solid hsl(var(--comic-border));
+    bottom: -15px;
+    left: 20px;
+  }
+
+  .speech-bubble-tail::before {
+    content: '';
+    @apply absolute w-0 h-0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 12px solid white;
+    top: -18px;
+    left: -8px;
+  }
+
+  /* Thought Bubble */
+  .thought-bubble {
+    @apply relative bg-white border-3 border-comic-border p-3 font-comic;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: drop-shadow(2px 2px 0px hsl(var(--comic-border)));
+  }
+
+  /* Shout Bubble */
+  .shout-bubble {
+    @apply relative bg-accent border-3 border-comic-border p-3 font-bangers text-lg;
+    clip-path: polygon(
+      0% 20%, 10% 0%, 20% 15%, 35% 0%, 50% 10%, 65% 0%, 80% 15%, 90% 0%, 100% 20%,
+      95% 35%, 100% 50%, 95% 65%, 100% 80%, 90% 100%, 80% 85%, 65% 100%, 50% 90%,
+      35% 100%, 20% 85%, 10% 100%, 0% 80%, 5% 65%, 0% 50%, 5% 35%
+    );
+  }
+
+  /* Asset Palette Item */
+  .asset-item {
+    @apply relative cursor-grab active:cursor-grabbing p-2 rounded-lg border-2 border-transparent
+           transition-all duration-200 hover:border-primary hover:scale-105 hover:shadow-lg;
+    background: linear-gradient(135deg, hsl(var(--muted)) 0%, hsl(var(--background)) 100%);
+  }
+
+  .asset-item:active {
+    @apply scale-95;
+  }
+
+  /* Effect Text Styling */
+  .effect-text {
+    @apply font-bangers text-2xl uppercase tracking-wider;
+    text-shadow: 
+      2px 2px 0px hsl(var(--comic-border)),
+      -1px -1px 0px hsl(var(--comic-border)),
+      1px -1px 0px hsl(var(--comic-border)),
+      -1px 1px 0px hsl(var(--comic-border));
+  }
+
+  /* Control Button */
+  .control-btn {
+    @apply px-4 py-2 font-bangers text-lg rounded-md border-3 border-comic-border
+           transition-all duration-200 hover:translate-y-[-2px] active:translate-y-[1px];
+    box-shadow: 3px 3px 0px hsl(var(--comic-border));
+  }
+
+  .control-btn:hover {
+    box-shadow: 4px 4px 0px hsl(var(--comic-border));
+  }
+
+  .control-btn:active {
+    box-shadow: 1px 1px 0px hsl(var(--comic-border));
+  }
+
+  .control-btn-primary {
+    @apply control-btn bg-primary text-primary-foreground;
+  }
+
+  .control-btn-secondary {
+    @apply control-btn bg-secondary text-secondary-foreground;
+  }
+
+  .control-btn-accent {
+    @apply control-btn bg-accent text-accent-foreground;
+  }
+}
+
+@layer utilities {
+  .border-3 {
+    border-width: 3px;
+  }
+
+  .border-comic-border {
+    border-color: hsl(var(--comic-border));
+  }
+
+  .text-comic-green {
+    color: hsl(var(--comic-green));
+  }
+
+  .text-comic-purple {
+    color: hsl(var(--comic-purple));
+  }
+
+  .text-comic-orange {
+    color: hsl(var(--comic-orange));
+  }
+
+  .text-comic-pink {
+    color: hsl(var(--comic-pink));
+  }
+
+  .bg-comic-green {
+    background-color: hsl(var(--comic-green));
+  }
+
+  .bg-comic-purple {
+    background-color: hsl(var(--comic-purple));
+  }
+
+  .bg-comic-orange {
+    background-color: hsl(var(--comic-orange));
+  }
+
+  .bg-comic-pink {
+    background-color: hsl(var(--comic-pink));
+  }
+
+  /* Font utilities */
+  .font-bangers {
+    font-family: 'Bangers', cursive;
+  }
+
+  .font-comic {
+    font-family: 'Comic Neue', cursive;
+  }
+}
+
+/* Comic Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+  20%, 40%, 60%, 80% { transform: translateX(3px); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px hsl(var(--accent)));
+  }
+  50% { 
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px hsl(var(--accent)));
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes fade-in-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes walk {
+  0%, 100% { transform: translateX(0) scaleX(1); }
+  25% { transform: translateX(3px) scaleX(0.95); }
+  50% { transform: translateX(0) scaleX(1); }
+  75% { transform: translateX(-3px) scaleX(0.95); }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  30% { transform: translateY(0) scaleY(0.8); }
+  50% { transform: translateY(-20px) scaleY(1.1); }
+  70% { transform: translateY(0) scaleY(0.9); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-walk {
+  animation: walk 0.6s ease-in-out infinite;
+}
+
+.animate-jump {
+  animation: jump 0.8s ease-in-out infinite;
+}
+
+/* Halftone background pattern */
+.halftone-bg {
+  background-image: radial-gradient(circle, hsl(var(--halftone) / 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Speed lines effect */
+.speed-lines {
+  position: relative;
+}
+
+.speed-lines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 10px,
+    hsl(var(--comic-border) / 0.1) 10px,
+    hsl(var(--comic-border) / 0.1) 11px
+  );
+  pointer-events: none;
 }
