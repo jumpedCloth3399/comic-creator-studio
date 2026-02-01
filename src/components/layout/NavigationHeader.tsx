@@ -31,7 +31,6 @@ import {
   Trash2,
   FileText,
   Download,
-  Settings,
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
@@ -348,18 +347,6 @@ export const NavigationHeader = ({ onExport }: NavigationHeaderProps) => {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-
-        {/* Settings */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-              <Settings className="w-4 h-4" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent className="font-comic text-xs">
-            Settings
-          </TooltipContent>
-        </Tooltip>
       </div>
     </div>
   );

@@ -61,6 +61,7 @@ export const ComicWorkspace = () => {
     repositionPanel,
     // Multi-page
     navigatePage,
+    currentPage,
   } = useComicStore();
 
   // Layout mode: 'flow' = flex wrap layout, 'free' = absolute positioning
@@ -265,28 +266,46 @@ export const ComicWorkspace = () => {
     }
 
     const useAbsolutePosition = layoutMode === 'free';
+    const isPageSelected = !activePanelId && !selectedElement;
+
+    const transitionType = currentPage?.transition || 'none';
+    const variants = {
+      fade: { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } },
+      slide: { initial: { x: '100%' }, animate: { x: 0 }, exit: { x: '-100%' } },
+      swipe: { initial: { x: '100%', rotateY: 90 }, animate: { x: 0, rotateY: 0 }, exit: { x: '-100%', rotateY: -90 } },
+      none: { initial: { opacity: 1 }, animate: { opacity: 1 }, exit: { opacity: 1 } },
+    };
+    const currentVariant = variants[transitionType as keyof typeof variants] || variants.none;
 
     return (
       <motion.div
         ref={workspaceRef}
-        key="multi-panel-view"
+        key={currentPage?.id || 'empty'}
         className="flex-1 overflow-auto p-6 halftone-bg"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        variants={currentVariant}
+        transition={{ duration: (currentPage?.transitionDuration ?? 300) / 1000 }}
         style={{ 
           transform: `scale(${zoom / 100})`,
           transformOrigin: 'top center',
         }}
+        onClick={() => {
+          setSelectedElement(null);
+          setActivePanelId(null);
+        }}
       >
         <div 
           ref={comicRef}
-          className={useAbsolutePosition 
+          className={`${useAbsolutePosition 
             ? "max-w-5xl mx-auto relative min-h-[600px] border-2 border-dashed border-muted-foreground/20 rounded-lg"
             : "max-w-5xl mx-auto flex flex-wrap gap-6 items-start justify-center"
-          }
-          style={useAbsolutePosition ? { aspectRatio: '16/10' } : undefined}
+          } ${isPageSelected ? 'ring-4 ring-green-500 ring-offset-4' : ''}`}
+          style={{
+            ...(useAbsolutePosition ? { aspectRatio: '16/10' } : {}),
+            backgroundColor: currentPage?.backgroundColor || '#ffffff',
+          }}
         >
           {/* Layout mode toggle */}
           {!isPreview && (

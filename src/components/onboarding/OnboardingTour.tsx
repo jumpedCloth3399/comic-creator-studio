@@ -44,7 +44,7 @@ interface TourStep {
 const TOUR_STEPS: TourStep[] = [
   {
     id: 'welcome',
-    title: 'Welcome to ComicCraft 2.0!',
+    title: 'Welcome to ComicCraft!',
     description: 'We\'ve added exciting new features to help you create amazing comics. Let\'s take a quick tour!',
     icon: Rocket,
     feature: 'general',

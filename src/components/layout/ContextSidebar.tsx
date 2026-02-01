@@ -6,8 +6,6 @@ import {
   PlacedElement, 
   ANIMATION_OPTIONS, 
   AnimationType,
-  PAGE_LAYOUT_TEMPLATES,
-  PageLayoutType,
   BackgroundScaleMode,
   BackgroundPosition,
   getBackgroundById,
@@ -89,7 +87,6 @@ export const ContextSidebar = ({
     getSelectedElement,
     getPanelById,
     updatePage,
-    setPageLayout,
     setPageStatus,
     removePanel,
   } = useComicStore();
@@ -203,7 +200,6 @@ export const ContextSidebar = ({
               <PageControls
                 page={currentPage}
                 onUpdatePage={(updates) => updatePage(currentPage.id, updates)}
-                onSetLayout={(layout) => setPageLayout(currentPage.id, layout)}
                 onSetStatus={(status) => setPageStatus(currentPage.id, status)}
                 onAddPanel={onAddPanel}
               />
@@ -694,15 +690,13 @@ const PanelControls = ({
 interface PageControlsProps {
   page: NonNullable<ReturnType<typeof useComicStore>['currentPage']>;
   onUpdatePage: (updates: Partial<typeof page>) => void;
-  onSetLayout: (layout: { type: PageLayoutType }) => void;
   onSetStatus: (status: typeof page.status) => void;
-  onAddPanel?: () => void;
+  onAddPanel?: (overrides?: Partial<Omit<import('@/types/comic').ComicPanel, 'id' | 'elements'>>) => void;
 }
 
 const PageControls = ({
   page,
   onUpdatePage,
-  onSetLayout,
   onSetStatus,
   onAddPanel,
 }: PageControlsProps) => {
@@ -720,9 +714,9 @@ const PageControls = ({
           <FileText className="w-3 h-3 mr-1" />
           Info
         </TabsTrigger>
-        <TabsTrigger value="layout" className="text-xs">
+        <TabsTrigger value="panels" className="text-xs">
           <LayoutGrid className="w-3 h-3 mr-1" />
-          Layout
+          Panels
         </TabsTrigger>
         <TabsTrigger value="style" className="text-xs">
           <Palette className="w-3 h-3 mr-1" />
@@ -787,32 +781,14 @@ const PageControls = ({
         </div>
       </TabsContent>
 
-      {/* Layout Tab */}
-      <TabsContent value="layout" className="space-y-4 mt-4">
-        <div className="space-y-2">
-          <Label className="font-comic text-xs">Page Layout</Label>
-          <div className="grid grid-cols-2 gap-2">
-            {Object.entries(PAGE_LAYOUT_TEMPLATES).map(([key, template]) => (
-              <Button
-                key={key}
-                variant={page.layout.type === key ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => onSetLayout({ type: key as PageLayoutType })}
-                className="font-comic text-xs h-auto py-2 flex-col items-start"
-              >
-                <Grid3X3 className="w-4 h-4 mb-1" />
-                <span>{template.label}</span>
-              </Button>
-            ))}
-          </div>
-        </div>
-
+      {/* Panels Tab */}
+      <TabsContent value="panels" className="space-y-4 mt-4">
         <div className="space-y-2">
           <Label className="font-comic text-xs">Panel Actions</Label>
           <Button 
-            variant="outline" 
+            variant="default"
             size="sm" 
-            onClick={onAddPanel}
+            onClick={() => onAddPanel?.({ positionX: 30, positionY: 30, width: 40, height: 40 })}
             className="font-comic text-xs w-full"
           >
             <Plus className="w-3 h-3 mr-2" />

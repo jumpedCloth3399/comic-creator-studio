@@ -342,7 +342,7 @@ interface ComicStoreState {
   setElementAnimation: (panelId: string, elementId: string, animation: AnimationType) => void;
   setElementText: (panelId: string, elementId: string, text: string) => void;
   getSelectedElement: () => PlacedElement | null;
-  addPanel: () => void;
+  addPanel: (overrides?: Partial<Omit<ComicPanel, 'id' | 'elements'>>) => void;
   removePanel: (panelId: string) => void;
 
   // Panel resizing actions
@@ -1274,8 +1274,8 @@ export const ComicStoreProvider = ({ children }: { children: ReactNode }) => {
     return panel?.elements.find(el => el.id === selectedElement.elementId) || null;
   }, [panels, selectedElement]);
 
-  const addPanel = useCallback(() => {
-    const newPanel = createPanel();
+  const addPanel = useCallback((overrides?: Partial<Omit<ComicPanel, 'id' | 'elements'>>) => {
+    const newPanel = createPanel(overrides);
     updateCurrentPagePanels(prev => [...prev, newPanel]);
   }, [updateCurrentPagePanels]);
 

@@ -113,10 +113,13 @@ export const ComicPanelComponent = ({
     startY: 0,
     startWidth: 0,
     startHeight: 0,
+    startPositionX: 0,
+    startPositionY: 0,
     containerWidth: 0,
     containerHeight: 0,
   });
   const resizeValuesRef = useRef<{ width: number; height: number } | null>(null);
+  const resizePosRef = useRef<{ x: number; y: number } | null>(null);
   
   const dragDataRef = useRef({
     startMouseX: 0,
@@ -347,6 +350,8 @@ export const ComicPanelComponent = ({
       startY: e.clientY,
       startWidth: panel.width,
       startHeight: panel.height,
+      startPositionX: panel.positionX,
+      startPositionY: panel.positionY,
       containerWidth: workspaceRect.width,
       containerHeight: workspaceRect.height,
     };
@@ -354,24 +359,25 @@ export const ComicPanelComponent = ({
     const initialValues = { width: panel.width, height: panel.height };
     setResizePreview(initialValues);
     resizeValuesRef.current = initialValues;
+    resizePosRef.current = null;
     setIsResizing(true);
     setActiveHandle(handle);
     
     document.body.style.userSelect = 'none';
     document.body.style.cursor = getHandleCursor(handle);
-  }, [isPreview, isFocusMode, onResize, panel.width, panel.height, workspaceRef]);
+  }, [isPreview, isFocusMode, onResize, panel.width, panel.height, panel.positionX, panel.positionY, workspaceRef]);
 
   useEffect(() => {
     if (!isResizing || !activeHandle) return;
 
     const handleMouseMove = (e: MouseEvent) => {
-      const { startX, startY, startWidth, startHeight, containerWidth } = resizeDataRef.current;
+      const { startX, startY, startWidth, startHeight, startPositionX, startPositionY, containerWidth, containerHeight } = resizeDataRef.current;
       
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
       
       const deltaWidthPercent = (deltaX / containerWidth) * 100;
-      const deltaHeightPercent = (deltaY / containerWidth) * 100;
+      const deltaHeightPercent = (deltaY / containerHeight) * 100;
       
       let newWidth = startWidth;
       let newHeight = startHeight;
@@ -431,17 +437,38 @@ export const ComicPanelComponent = ({
       const newValues = { width: newWidth, height: newHeight };
       setResizePreview(newValues);
       resizeValuesRef.current = newValues;
+
+      // For left/top handles: update position so the opposite edge stays fixed
+      const handlesAffectingX: ResizeHandle[] = ['w', 'nw', 'sw'];
+      const handlesAffectingY: ResizeHandle[] = ['n', 'nw', 'ne'];
+      let newX: number | null = null;
+      let newY: number | null = null;
+      if (handlesAffectingX.includes(activeHandle)) {
+        newX = startPositionX + (startWidth - newWidth);
+        newX = Math.max(0, Math.min(100 - newWidth, newX));
+      }
+      if (handlesAffectingY.includes(activeHandle)) {
+        newY = startPositionY + (startHeight - newHeight);
+        newY = Math.max(0, Math.min(100 - newHeight, newY));
+      }
+      resizePosRef.current = newX !== null || newY !== null
+        ? { x: newX ?? startPositionX, y: newY ?? startPositionY }
+        : null;
     };
 
     const handleMouseUp = () => {
       if (resizeValuesRef.current && onResize) {
         onResize(resizeValuesRef.current.width, resizeValuesRef.current.height);
       }
+      if (resizePosRef.current && onPositionChange) {
+        onPositionChange(resizePosRef.current.x, resizePosRef.current.y);
+      }
       
       setIsResizing(false);
       setActiveHandle(null);
       setResizePreview(null);
       resizeValuesRef.current = null;
+      resizePosRef.current = null;
       document.body.style.userSelect = '';
       document.body.style.cursor = '';
     };
@@ -452,6 +479,7 @@ export const ComicPanelComponent = ({
         setActiveHandle(null);
         setResizePreview(null);
         resizeValuesRef.current = null;
+        resizePosRef.current = null;
         document.body.style.userSelect = '';
         document.body.style.cursor = '';
       }
@@ -466,7 +494,7 @@ export const ComicPanelComponent = ({
       document.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isResizing, activeHandle, onResize]);
+  }, [isResizing, activeHandle, onResize, onPositionChange]);
 
   // Resize handles array
   const resizeHandles: ResizeHandle[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
@@ -474,8 +502,16 @@ export const ComicPanelComponent = ({
   // Use preview values during operations
   const displayWidth = isResizing && resizePreview ? resizePreview.width : panel.width;
   const displayHeight = isResizing && resizePreview ? resizePreview.height : panel.height;
-  const displayX = isDragging && dragPreview ? dragPreview.x : panel.positionX;
-  const displayY = isDragging && dragPreview ? dragPreview.y : panel.positionY;
+  const displayX = isResizing && resizePosRef.current
+    ? resizePosRef.current.x
+    : isDragging && dragPreview
+      ? dragPreview.x
+      : panel.positionX;
+  const displayY = isResizing && resizePosRef.current
+    ? resizePosRef.current.y
+    : isDragging && dragPreview
+      ? dragPreview.y
+      : panel.positionY;
   
   const aspectRatio = displayWidth / displayHeight;
   const isInteracting = isResizing || isDragging;
@@ -511,7 +547,10 @@ export const ComicPanelComponent = ({
         isResizing ? 'ring-4 ring-primary/50 shadow-2xl' : ''
       } ${isDragging ? 'ring-4 ring-accent shadow-2xl z-[100]' : ''}`}
       style={panelStyle}
-      onClick={() => !isPreview && !isInteracting && onSelectPanel()}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (!isPreview && !isInteracting) onSelectPanel();
+      }}
       onDoubleClick={() => !isPreview && !isFocusMode && !isInteracting && onDoubleClick?.()}
     >
       {/* Panel number badge with DRAG HANDLE */}
